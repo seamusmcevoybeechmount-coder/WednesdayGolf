@@ -1,0 +1,5 @@
+{
+  "name": "Links Golf Scorer",
+  "description": "A mobile-optimized golf scoring app with WHS handicap support, real-time leaderboards, and offline sync.",
+  "requestFramePermissions": []
+}
