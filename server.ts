@@ -320,7 +320,8 @@ app.post("/api/competitions", checkDb, async (req, res) => {
       time: time || null,
       format: format || 'stableford',
       allowance: allowance || 1.0,
-      status: 'active'
+      status: 'active',
+      created_at: new Date().toISOString()
     }));
     res.json({ id: docRef.id });
   } catch (e: any) {

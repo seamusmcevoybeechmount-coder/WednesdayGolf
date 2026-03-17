@@ -35,6 +35,7 @@ export interface Competition {
   time?: string;
   format: 'stableford' | 'stroke' | 'vpar';
   allowance?: number;
+  created_at?: string;
 }
 
 export interface Score {

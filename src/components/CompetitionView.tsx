@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { ChevronLeft, AlertCircle, RefreshCcw, Users, Trash2, X, Plus } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { User, Competition, Course } from '../types';
@@ -34,6 +34,14 @@ export const CompetitionView = ({
   const [isCreating, setIsCreating] = useState(false);
   const [managingPlayersComp, setManagingPlayersComp] = useState<Competition | null>(null);
   const [compPlayers, setCompPlayers] = useState<User[]>([]);
+
+  const sortedCompetitions = useMemo(() => {
+    return [...competitions].sort((a, b) => {
+      const timeA = a.created_at ? new Date(a.created_at).getTime() : new Date(a.date).getTime();
+      const timeB = b.created_at ? new Date(b.created_at).getTime() : new Date(b.date).getTime();
+      return timeB - timeA;
+    });
+  }, [competitions]);
 
   const fetchCompPlayers = async (compId: string) => {
     const res = await fetch(`/api/competitions/${compId}/players`);
@@ -178,7 +186,7 @@ export const CompetitionView = ({
       <section className="space-y-4">
         <h3 className="font-bold text-gray-500 uppercase text-xs tracking-widest">Active Rounds</h3>
         <div className="grid gap-3">
-          {competitions.map(c => (
+          {sortedCompetitions.map(c => (
             <div key={c.id} className="p-4 bg-white rounded-2xl border border-gray-100 shadow-sm space-y-3">
                 <div className="flex items-start gap-2">
                   <div className="flex-1">

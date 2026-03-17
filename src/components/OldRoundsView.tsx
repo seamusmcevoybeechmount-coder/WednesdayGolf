@@ -25,7 +25,11 @@ export const OldRoundsView = ({
   const [selectedPlayerId, setSelectedPlayerId] = useState<string | null>(null);
 
   const sortedComps = useMemo(() => {
-    return [...competitions].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    return [...competitions].sort((a, b) => {
+      const timeA = a.created_at ? new Date(a.created_at).getTime() : new Date(a.date).getTime();
+      const timeB = b.created_at ? new Date(b.created_at).getTime() : new Date(b.date).getTime();
+      return timeB - timeA;
+    });
   }, [competitions]);
 
   useEffect(() => {
